@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Mirasol · Carta</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { display: ['"Young Serif"', 'Georgia', 'serif'], sans: ['"DM Sans"', 'system-ui', 'sans-serif'] },
+  colors: { sea: '#0E3A45', foam: '#F2F6F4', saffron: '#E9A820', ink: '#17262B', mist: '#5B6F75' }
+}}};
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  .tab[aria-selected="true"] { background:#0E3A45; color:#fff; }
+  .panel { animation: swap .25s ease; }
+  @keyframes swap { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none;} }
+  @media (prefers-reduced-motion: reduce){ .panel{animation:none} html{scroll-behavior:auto} }
+  :focus-visible { outline:3px solid #E9A820; outline-offset:2px; }
+</style>
+</head>
+<body class="bg-foam text-ink font-sans antialiased">
+
+<!-- Cabecera -->
+<header class="bg-sea text-white px-5 pt-10 pb-8">
+  <div class="max-w-xl mx-auto">
+    <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="9" fill="#E9A820"/>
+      <g stroke="#E9A820" stroke-width="2.5" stroke-linecap="round">
+        <path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/>
+      </g>
+    </svg>
+    <h1 class="font-display text-4xl mt-3 leading-tight">Casa Mirasol</h1>
+    <p class="mt-2 text-white/80 text-[15px] leading-relaxed">Tapas y cocina mediterránea, hechas con producto de mercado.</p>
+  </div>
+</header>
+
+<!-- Pestañas -->
+<nav class="sticky top-0 z-10 bg-foam/95 backdrop-blur border-b border-sea/10">
+  <div class="max-w-xl mx-auto px-3 py-3">
+    <div role="tablist" aria-label="Secciones de la carta" id="tabs" class="grid grid-cols-4 gap-1.5"></div>
+  </div>
+</nav>
+
+<main class="max-w-xl mx-auto px-5 py-6">
+  <!-- Leyenda de alérgenos -->
+  <details class="mb-5 rounded-xl bg-white border border-sea/10 px-4 py-3 text-sm">
+    <summary class="cursor-pointer font-medium text-sea">Leyenda de alérgenos</summary>
+    <ul id="legend" class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-mist"></ul>
+    <p class="mt-3 text-xs text-mist">¿Alguna alergia o intolerancia? Díselo a tu camarero antes de pedir.</p>
+  </details>
+
+  <section id="panel" class="panel" role="tabpanel" aria-live="polite"></section>
+
+  <p class="mt-8 text-xs text-mist">Precios en euros, IVA incluido. Pan y servicio de mesa: 1,50 € por persona.</p>
+</main>
+
+<!-- Información -->
+<footer class="bg-sea text-white px-5 py-10">
+  <div class="max-w-xl mx-auto">
+    <h2 class="font-display text-2xl">Cómo llegar</h2>
+
+    <div class="mt-5 flex gap-3">
+      <svg class="shrink-0 mt-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9A820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <p>Carrer del Mirador, 12<br>08003 Barcelona</p>
+    </div>
+
+    <div class="mt-5 flex gap-3">
+      <svg class="shrink-0 mt-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9A820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <dl class="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-[15px]">
+        <dt class="text-white/70">Mar – Vie</dt><dd>13:00–16:00 y 20:00–23:30</dd>
+        <dt class="text-white/70">Sáb – Dom</dt><dd>13:00–23:59</dd>
+        <dt class="text-white/70">Lunes</dt><dd>Cerrado</dd>
+      </dl>
+    </div>
+
+    <a href="tel:+34930000000"
+       class="mt-8 flex items-center justify-center gap-2 w-full rounded-full bg-saffron text-ink font-bold py-4 text-lg active:scale-[.98] transition">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      Llamar para reservar
+    </a>
+    <p class="mt-2 text-center text-sm text-white/70">93 000 00 00</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Datos de la carta (edita aquí nombres, precios y alérgenos) ===== */
+const ALLERGENS = {
+  gluten:['🌾','Gluten'], lacteos:['🥛','Lácteos'], huevo:['🥚','Huevo'], pescado:['🐟','Pescado'],
+  crustaceos:['🦐','Crustáceos'], moluscos:['🐚','Moluscos'], frutossecos:['🥜','Frutos secos'],
+  sulfitos:['🍷','Sulfitos'], veg:['🌱','Vegetariano']
+};
+
+const MENU = {
+  entrantes: { label:'Entrantes', icon:'🥗', items:[
+    ['Pan de cristal con tomate','Pan crujiente, tomate rallado, aceite de oliva virgen extra.',4.50,['gluten','veg']],
+    ['Patatas bravas de la casa','Doradas, con salsa brava casera y alioli suave.',6.50,['huevo','veg']],
+    ['Croquetas de jamón ibérico','Seis unidades, bechamel cremosa y rebozado fino.',9.00,['gluten','lacteos','huevo']],
+    ['Pimientos del padrón','Fritos con sal en escamas.',7.00,['veg']],
+    ['Ensalada de tomate y ventresca','Tomate de temporada, ventresca de atún y cebolla tierna.',12.50,['pescado']],
+    ['Gambas al ajillo','Con guindilla, ajo laminado y un chorrito de brandy.',13.90,['crustaceos','sulfitos']],
+    ['Hummus con crudités','Garbanzos, tahini y limón, con verduras crujientes.',8.50,['frutossecos','veg']]
+  ]},
+  principales: { label:'Principales', icon:'🍽️', items:[
+    ['Paella de marisco (mín. 2 pers.)','Arroz bomba, sepia, gambas y mejillones. Precio por persona.',19.50,['crustaceos','moluscos','pescado']],
+    ['Fideuà de calamar','Fideos finos, sofrito de pescado y alioli.',17.00,['gluten','moluscos','pescado','huevo']],
+    ['Pulpo a la brasa','Con parmentier de patata, pimentón de la Vera y aceite verde.',21.50,['moluscos','lacteos']],
+    ['Lubina al horno','Con verduras asadas, limón y hierbas frescas.',22.00,['pescado']],
+    ['Secreto ibérico a la parrilla','Con piquillos confitados y patatas panadera.',18.90,['sulfitos']],
+    ['Berenjenas gratinadas','Con tomate, mozzarella y albahaca.',14.00,['lacteos','veg']],
+    ['Arroz de verduras del huerto','Seco, con alcachofa, judía y romero.',15.00,['veg']]
+  ]},
+  postres: { label:'Postres', icon:'🍮', items:[
+    ['Crema catalana','Cocida a fuego lento, con costra de azúcar quemado.',6.00,['lacteos','huevo','veg']],
+    ['Tarta de queso cremosa','Horneada al estilo vasco, con mermelada de higo.',6.50,['lacteos','huevo','gluten','veg']],
+    ['Mel i mató','Requesón fresco, miel de romero y nueces.',6.00,['lacteos','frutossecos','veg']],
+    ['Sorbete de limón al cava','Fresco y ligero, para cerrar la comida.',5.50,['sulfitos','veg']],
+    ['Brownie de chocolate negro','Con helado de vainilla.',6.50,['gluten','lacteos','huevo','frutossecos','veg']]
+  ]},
+  bebidas: { label:'Bebidas', icon:'🍷', items:[
+    ['Agua mineral (50 cl)','Con o sin gas.',2.50,[]],
+    ['Refrescos','Cola, naranja, limón, tónica.',2.90,[]],
+    ['Caña de cerveza Estrella Damm','33 cl, bien fría.',3.00,['gluten']],
+    ['Vermut de grifo','Con hielo, naranja y aceituna.',4.00,['sulfitos']],
+    ['Copa de vino blanco (Penedès)','Xarel·lo, fresco y afrutado.',4.50,['sulfitos']],
+    ['Copa de vino tinto (Priorat)','Garnacha y cariñena, estructurado.',5.50,['sulfitos']],
+    ['Sangría de la casa (jarra)','Vino tinto, fruta y canela. Para compartir.',16.00,['sulfitos']],
+    ['Café solo o cortado','De tueste natural.',1.80,[]]
+  ]}
+};
+
+/* ===== Lógica ===== */
+const fmt = n => n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €';
+const $tabs = document.getElementById('tabs');
+const $panel = document.getElementById('panel');
+const keys = Object.keys(MENU);
+
+document.getElementById('legend').innerHTML = Object.values(ALLERGENS)
+  .map(([e,n]) => `<li class="flex items-center gap-2"><span aria-hidden="true">${e}</span>${n}</li>`).join('');
+
+$tabs.innerHTML = keys.map((k,i) => `
+  <button role="tab" id="tab-${k}" data-key="${k}" aria-selected="${i===0}" aria-controls="panel" tabindex="${i===0?0:-1}"
+    class="tab flex flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[13px] font-medium text-sea transition-colors">
+    <span class="text-lg" aria-hidden="true">${MENU[k].icon}</span>${MENU[k].label}
+  </button>`).join('');
+
+function render(key){
+  const items = MENU[key].items.map(([name,desc,price,al]) => `
+    <li class="py-4 border-b border-sea/10 last:border-0">
+      <div class="flex items-baseline justify-between gap-4">
+        <h3 class="font-display text-lg leading-snug">${name}</h3>
+        <span class="font-bold text-sea whitespace-nowrap">${fmt(price)}</span>
+      </div>
+      <p class="mt-1 text-[15px] text-mist leading-relaxed">${desc}</p>
+      ${al.length ? `<div class="mt-2 flex flex-wrap gap-1.5">${al.map(a =>
+        `<span title="${ALLERGENS[a][1]}" class="inline-flex items-center gap-1 rounded-full ${a==='veg'?'bg-emerald-100 text-emerald-900':'bg-saffron/20 text-ink'} px-2 py-0.5 text-xs">
+          <span aria-hidden="true">${ALLERGENS[a][0]}</span>${ALLERGENS[a][1]}</span>`).join('')}</div>` : ''}
+    </li>`).join('');
+  $panel.setAttribute('aria-labelledby','tab-'+key);
+  $panel.classList.remove('panel'); void $panel.offsetWidth; $panel.classList.add('panel');
+  $panel.innerHTML = `<h2 class="font-display text-2xl text-sea">${MENU[key].label}</h2><ul class="mt-1">${items}</ul>`;
+}
+
+function select(key, focus){
+  $tabs.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.key === key;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    if (on && focus) t.focus();
+  });
+  render(key);
+}
+
+$tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) select(t.dataset.key); });
+$tabs.addEventListener('keydown', e => {
+  const cur = keys.indexOf(document.activeElement.dataset?.key);
+  if (cur < 0) return;
+  if (e.key === 'ArrowRight') select(keys[(cur+1)%keys.length], true);
+  if (e.key === 'ArrowLeft')  select(keys[(cur-1+keys.length)%keys.length], true);
+});
+
+select(keys[0]);
+</script>
+</body>
+</html>
