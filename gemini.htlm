@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Brasa & El Olivo — Carta Digital</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Elegancia) + Plus Jakarta Sans (Legibilidad UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            cream: '#FAF8F5',
+                            sand: '#F2EDE4',
+                            olive: '#3A4F41',
+                            terracotta: '#C85A32',
+                            charcoal: '#1E1E1E',
+                            muted: '#68645E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ocultar barra de scroll en pestañas móviles manteniendo funcionalidad */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animación suave para cambio de platos */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-terracotta selection:text-white">
+
+    <!-- Contenedor Principal Mobile-First centrado en pantallas grandes -->
+    <div class="max-w-lg mx-auto min-h-screen bg-brand-cream shadow-xl shadow-stone-200/60 flex flex-col">
+
+        <!-- HERO / CABECERA -->
+        <header class="relative bg-brand-olive text-brand-cream px-6 pt-10 pb-8 rounded-b-[2rem] shadow-md overflow-hidden">
+            <!-- Elemento decorativo SVG sutil de fondo -->
+            <svg class="absolute -right-8 -top-8 w-44 h-44 text-white/5 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-medium tracking-wider uppercase text-amber-200 mb-3">
+                    <span>🫒</span> Tapas & Cocina Mediterránea
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
+                    La Brasa & El Olivo
+                </h1>
+                <p class="mt-2 text-sm text-stone-200/90 leading-relaxed max-w-sm">
+                    Producto de lonja, huerta de proximidad y brasas de encina en el corazón del barrio.
+                </p>
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN STICKY DE CATEGORÍAS -->
+        <nav aria-label="Categorías de la carta" class="sticky top-0 z-30 bg-brand-cream/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-3">
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button data-category="entrantes" class="tab-btn active shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-brand-charcoal text-white shadow-sm">
+                    🥗 Entrantes
+                </button>
+                <button data-category="principales" class="tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-brand-sand text-brand-muted hover:text-brand-charcoal">
+                    🔥 Principales
+                </button>
+                <button data-category="postres" class="tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-brand-sand text-brand-muted hover:text-brand-charcoal">
+                    🍮 Postres
+                </button>
+                <button data-category="bebidas" class="tab-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-brand-sand text-brand-muted hover:text-brand-charcoal">
+                    🍷 Bebidas
+                </button>
+            </div>
+        </nav>
+
+        <!-- CONTENEDOR DINÁMICO DE PLATOS -->
+        <main class="flex-1 px-5 pt-6 pb-8">
+            <div class="flex items-baseline justify-between mb-4">
+                <h2 id="section-title" class="font-serif text-2xl font-bold text-brand-charcoal">
+                    Para Compartir y Picar
+                </h2>
+                <span id="item-count" class="text-xs font-medium text-brand-muted">
+                    6 platos
+                </span>
+            </div>
+
+            <!-- Lista de platos renderizada por JS -->
+            <div id="menu-container" class="space-y-4"></div>
+
+            <!-- LEYENDA DE ALÉRGENOS -->
+            <aside class="mt-10 p-4 rounded-2xl bg-brand-sand/80 border border-stone-200/70">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-brand-muted mb-2.5 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-brand-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Guía de Alérgenos
+                </h3>
+                <div id="allergen-legend" class="flex flex-wrap gap-2 text-xs text-brand-charcoal">
+                    <!-- Rellenado dinámicamente -->
+                </div>
+                <p class="mt-2.5 text-[11px] text-brand-muted leading-snug">
+                    * Todos nuestros platos pueden adaptarse. Si tienes alguna alergia o intolerancia severa, avisa a nuestro equipo antes de pedir. IVA incluido.
+                </p>
+            </aside>
+        </main>
+
+        <!-- FOOTER: UBICACIÓN, HORARIO Y BOTÓN DE LLAMADA -->
+        <footer class="bg-brand-charcoal text-brand-cream px-6 pt-8 pb-10 rounded-t-[2rem] mt-auto">
+            <div class="space-y-6">
+                <div>
+                    <h2 class="font-serif text-xl font-bold text-white">¿Te esperamos hoy?</h2>
+                    <p class="text-xs text-stone-400 mt-1">Reserva tu mesa o haz tu pedido para recoger.</p>
+                </div>
+
+                <!-- Info Grid -->
+                <div class="space-y-4 text-sm">
+                    <!-- Dirección -->
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-xl bg-white/10 text-amber-300 shrink-0 mt-0.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-white">Dirección</p>
+                            <p class="text-stone-300 text-xs mt-0.5">Carrer de Enric Granados, 42, 08008 Barcelona</p>
+                        </div>
+                    </div>
+
+                    <!-- Horario -->
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-xl bg-white/10 text-amber-300 shrink-0 mt-0.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-white">Horario de Apertura</p>
+                            <p class="text-stone-300 text-xs mt-0.5">Mar – Jue: 13:00 – 16:00 | 20:00 – 23:30</p>
+                            <p class="text-stone-300 text-xs">Vie – Dom: 13:00 – 00:00 (Cocina ininterrumpida)</p>
+                            <p class="text-brand-terracotta text-xs font-medium mt-0.5">Lunes cerrado por descanso</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón Directo de Llamada -->
+                <a href="tel:+34934123456" class="w-full flex items-center justify-center gap-2.5 bg-brand-terracotta hover:bg-orange-700 active:scale-[0.98] text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg shadow-orange-950/40 transition-all duration-150">
+                    <svg class="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    <span>Llamar para Reservar · 934 12 34 56</span>
+                </a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- LÓGICA DE DATOS Y RENDERIZADO -->
+    <script>
+        // Diccionario de Alérgenos con Iconos y Etiquetas
+        const ALLERGENS = {
+            gluten:    { icon: '🌾', label: 'Gluten' },
+            lacteos:   { icon: '🥛', label: 'Lácteos' },
+            huevo:     { icon: '🥚', label: 'Huevo' },
+            pescado:   { icon: '🐟', label: 'Pescado' },
+            crustaceos:{ icon: '🦐', label: 'Crustáceos' },
+            moluscos:  { icon: '🦑', label: 'Moluscos' },
+            frutos:    { icon: '🥜', label: 'Frutos secos' },
+            sulfitos:  { icon: '🍷', label: 'Sulfitos' }
+        };
+
+        // Base de datos de la Carta
+        const MENU_DATA = {
+            entrantes: {
+                title: "Para Compartir y Picar",
+                items: [
+                    {
+                        name: "Pan de Cristal con Tomate de Colgar",
+                        price: 4.50,
+                        emoji: "🍅",
+                        tag: "Clásico",
+                        desc: "Tostado al momento con tomate ecológico rallado, ajo suave y aceite de oliva virgen extra Arbequina.",
+                        allergens: ["gluten"]
+                    },
+                    {
+                        name: "Patatas Bravas de la Casa",
+                        price: 7.80,
+                        emoji: "🥔",
+                        tag: "Top Ventas",
+                        desc: "Patata agria confitada y frita en dos cocciones con nuestra salsa brava ahumada al pimentón de la Vera y alioli de ajo asado.",
+                        allergens: ["huevo"]
+                    },
+                    {
+                        name: "Croquetas Cremosas de Jamón Ibérico",
+                        price: 9.50,
+                        emoji: "🧆",
+                        tag: "Caseras · 4 uds",
+                        desc: "Bechamel fluida infusionada con hueso de jamón de bellota 100% ibérico y rebozado crujiente de panko.",
+                        allergens: ["gluten", "lacteos", "huevo"]
+                    },
+                    {
+                        name: "Burrata Pugliese con Pesto y Tomates Cherry",
+                        price: 13.50,
+                        emoji: "🧀",
+                        tag: "Vegetariano",
+                        desc: "Servida sobre carpaccio de tomate corazón de buey, pesto genovés de albahaca fresca, piñones tostados y reducción de Módena.",
+                        allergens: ["lacteos", "frutos"]
+                    },
+                    {
+                        name: "Anchoas del Cantábrico 00 sobre Brioche",
+                        price: 12.00,
+                        emoji: "🐟",
+                        tag: "Lonja",
+                        desc: "Cuatro lomos sobados a mano sobre pan brioche tostado con mantequilla ahumada y ralladura de lima.",
+                        allergens: ["pescado", "gluten", "lacteos", "huevo"]
+                    }
+                ]
+            },
+            principales: {
+                title: "Brasa, Lonja y Arroces",
+                items: [
+                    {
+                        name: "Arroz Meloso de Carabinero y Sepia",
+                        price: 22.50,
+                        emoji: "🥘",
+                        tag: "Especialidad",
+                        desc: "Arroz bomba del Delta del Ebro cocinado en fumet intenso de roca, sepia de playa y carabinero marcado a la brasa (precio por persona).",
+                        allergens: ["crustaceos", "moluscos", "pescado"]
+                    },
+                    {
+                        name: "Pulpo a la Brasa sobre Parmentier",
+                        price: 21.00,
+                        emoji: "🐙",
+                        tag: "Sin Gluten",
+                        desc: "Pata de pulpo gallego cocida a baja temperatura y terminada en brasas de encina sobre crema de patata trufada.",
+                        allergens: ["moluscos", "lacteos"]
+                    },
+                    {
+                        name: "Entrecot de Vaca Madurada (350g)",
+                        price: 24.50,
+                        emoji: "🥩",
+                        tag: "45 días maduración",
+                        desc: "Corte seleccionado a la parrilla acompañado de pimientos del padrón, patatas panadera y escamas de sal Maldon.",
+                        allergens: []
+                    },
+                    {
+                        name: "Corvina Salvaje al Horno con Bilbaína",
+                        price: 19.80,
+                        emoji: "🐠",
+                        tag: "Fresco del día",
+                        desc: "Lomo de corvina asado en su punto con refrito tradicional de ajos tiernos, guindilla y patatas confitadas.",
+                        allergens: ["pescado", "sulfitos"]
+                    },
+                    {
+                        name: "Berenjena Asada con Miso y Tahini",
+                        price: 15.50,
+                        emoji: "🍆",
+                        tag: "Vegano",
+                        desc: "Berenjena ecológica lacada a la brasa, crema de sésamo tostado, granada fresca, cilantro y avellanas picadas.",
+                        allergens: ["frutos"]
+                    }
+                ]
+            },
+            postres: {
+                title: "El Toque Dulce",
+                items: [
+                    {
+                        name: "Tarta de Queso Fluida al Horno",
+                        price: 6.90,
+                        emoji: "🍰",
+                        tag: "Imprescindible",
+                        desc: "Elaborada con mezcla de queso crema, Idiazábal ahumado y base de galleta crujiente de mantequilla.",
+                        allergens: ["lacteos", "huevo", "gluten"]
+                    },
+                    {
+                        name: "Crema Catalana Quemada al Momento",
+                        price: 6.20,
+                        emoji: "🍮",
+                        tag: "Receta tradicional",
+                        desc: "Crema pastelera aromatizada con piel de limón ecológico y canela en rama, cubierta con fina capa de azúcar caramelizado.",
+                        allergens: ["lacteos", "huevo"]
+                    },
+                    {
+                        name: "Torrija Caramelizada de Brioche",
+                        price: 7.50,
+                        emoji: "🍞",
+                        tag: "Templada",
+                        desc: "Empapada en leche infusionada con vainilla de Madagascar, dorada en mantequilla y acompañada de helado de turrón.",
+                        allergens: ["gluten", "lacteos", "huevo", "frutos"]
+                    },
+                    {
+                        name: "Sorbete de Limón al Cava",
+                        price: 5.50,
+                        emoji: "🍋",
+                        tag: "Digestivo · Vegano",
+                        desc: "Refrescante sorbete artesanal de limones mediterráneos batido con cava brut nature y hierbabuena.",
+                        allergens: ["sulfitos"]
+                    }
+                ]
+            },
+            bebidas: {
+                title: "Bodega y Refrescos",
+                items: [
+                    {
+                        name: "Vermut de la Casa de Grifo",
+                        price: 3.80,
+                        emoji: "🍸",
+                        tag: "Reus",
+                        desc: "Vermut rojo reserva servido frío con piel de naranja, aceituna rellena y toque de sifón.",
+                        allergens: ["sulfitos"]
+                    },
+                    {
+                        name: "Copa de Vino Blanco — Albariño Rías Baixas",
+                        price: 4.50,
+                        emoji: "🥂",
+                        tag: "D.O. Rías Baixas",
+                        desc: "Fresco, atlántico y aromático, con notas de fruta blanca y acidez equilibrada. Ideal para mariscos y tapas.",
+                        allergens: ["sulfitos"]
+                    },
+                    {
+                        name: "Copa de Vino Tinto — Ribera del Duero Roble",
+                        price: 4.80,
+                        emoji: "🍷",
+                        tag: "D.O. Ribera del Duero",
+                        desc: "100% Tempranillo con 6 meses en barrica de roble francés. Sabroso, estructurado y con notas de frutos rojos.",
+                        allergens: ["sulfitos"]
+                    },
+                    {
+                        name: "Caña de Cerveza Artesana IPA / Lager",
+                        price: 3.40,
+                        emoji: "🍺",
+                        tag: "Local",
+                        desc: "Tirada bien fría a presión. Consulta nuestras variedades locales de temporada.",
+                        allergens: ["gluten"]
+                    },
+                    {
+                        name: "Limonada Casera con Menta y Jengibre",
+                        price: 3.90,
+                        emoji: "🍹",
+                        tag: "Sin Alcohol",
+                        desc: "Exprimida al momento con limones naturales, toque de jengibre fresco, hojas de menta y hielo picado.",
+                        allergens: []
+                    },
+                    {
+                        name: "Agua Mineral Natural / Con Gas (500ml)",
+                        price: 2.60,
+                        emoji: "💧",
+                        tag: "Kilómetro 0",
+                        desc: "Botella de vidrio retornable filtrada y purificada en origen.",
+                        allergens: []
+                    }
+                ]
+            }
+        };
+
+        // Referencias DOM
+        const menuContainer = document.getElementById('menu-container');
+        const sectionTitle = document.getElementById('section-title');
+        const itemCount = document.getElementById('item-count');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const allergenLegend = document.getElementById('allergen-legend');
+
+        // Formateador de moneda en Euros (ej: 12,50 €)
+        const formatPrice = (price) => {
+            return price.toLocaleString('es-ES', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + ' €';
+        };
+
+        // Renderizar Leyenda de Alérgenos
+        function renderLegend() {
+            allergenLegend.innerHTML = Object.values(ALLERGENS).map(item => `
+                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/80 border border-stone-200/80 text-[11px] font-medium">
+                    <span>${item.icon}</span>
+                    <span>${item.label}</span>
+                </span>
+            `).join('');
+        }
+
+        // Renderizar Categoría Seleccionada
+        function renderCategory(categoryKey) {
+            const category = MENU_DATA[categoryKey];
+            if (!category) return;
+
+            // Actualizar cabecera de sección
+            sectionTitle.textContent = category.title;
+            const unitLabel = categoryKey === 'bebidas' ? 'opciones' : 'platos';
+            itemCount.textContent = `${category.items.length} ${unitLabel}`;
+
+            // Generar tarjetas HTML
+            menuContainer.innerHTML = category.items.map((item, index) => {
+                // Generar etiquetas de alérgenos del plato
+                const allergenBadges = item.allergens.length > 0
+                    ? item.allergens.map(key => {
+                        const a = ALLERGENS[key];
+                        return `<span title="${a.label}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-brand-sand text-[11px] font-medium text-brand-charcoal">
+                                    <span>${a.icon}</span>
+                                    <span>${a.label}</span>
+                                </span>`;
+                    }).join('')
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/60 text-[11px] font-medium">
+                        ✓ Sin alérgenos declarados
+                       </span>`;
+
+                return `
+                    <article style="animation-delay: ${index * 45}ms" class="animate-fade-in opacity-0 bg-white rounded-2xl p-4 shadow-sm border border-stone-200/75 hover:border-stone-300 transition-colors">
+                        <div class="flex items-start justify-between gap-3">
+                            <!-- Icono / Emoji visual del plato -->
+                            <div class="w-11 h-11 rounded-xl bg-brand-sand flex items-center justify-center text-2xl shrink-0 select-none">
+                                ${item.emoji}
+                            </div>
+
+                            <!-- Info central -->
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="font-bold text-base text-brand-charcoal leading-snug">
+                                        ${item.name}
+                                    </h3>
+                                    <span class="font-bold text-base text-brand-terracotta shrink-0 tabular-nums">
+                                        ${formatPrice(item.price)}
+                                    </span>
+                                </div>
+
+                                ${item.tag ? `
+                                    <span class="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-olive/10 text-brand-olive">
+                                        ${item.tag}
+                                    </span>
+                                ` : ''}
+
+                                <p class="mt-2 text-xs sm:text-sm text-brand-muted leading-relaxed">
+                                    ${item.desc}
+                                </p>
+
+                                <!-- Alérgenos -->
+                                <div class="mt-3 pt-2.5 border-t border-stone-100 flex flex-wrap gap-1.5">
+                                    ${allergenBadges}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Control de Eventos en Pestañas
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const selectedCategory = button.getAttribute('data-category');
+
+                // Resetear estilos de todas las pestañas
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('bg-brand-charcoal', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-brand-sand', 'text-brand-muted');
+                });
+
+                // Activar pestaña pulsada
+                button.classList.remove('bg-brand-sand', 'text-brand-muted');
+                button.classList.add('bg-brand-charcoal', 'text-white', 'shadow-sm');
+
+                // Centrar pestaña seleccionada en scroll horizontal móvil
+                button.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+                // Renderizar contenido
+                renderCategory(selectedCategory);
+            });
+        });
+
+        // Inicialización
+        renderLegend();
+        renderCategory('entrantes');
+    </script>
+</body>
+</html>
