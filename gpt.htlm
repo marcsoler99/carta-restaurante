@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17251e">
+  <title>La Tavola | Carta Digital</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#17251e',
+            cream: '#f7f5ef',
+            gold: '#c5a46d',
+            muted: '#77796f'
+          },
+          fontFamily: {
+            serif: ['Georgia', 'serif'],
+            sans: ['Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: #f7f5ef;
+      color: #17251e;
+    }
+
+    .tab {
+      transition: all .25s ease;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: #17251e;
+      color: #fff;
+      border-color: #17251e;
+    }
+
+    .dish {
+      animation: appear .3s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gold-line {
+      height: 1px;
+      background: #c5a46d;
+      width: 48px;
+    }
+
+    .allergen {
+      display: inline-block;
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 20px;
+      background: #eeece4;
+      color: #68695f;
+      margin: 3px 3px 0 0;
+    }
+  </style>
+</head>
+
+<body class="font-sans">
+
+  <!-- HEADER -->
+  <header class="bg-forest text-white px-6 pt-12 pb-10 text-center">
+    <p class="text-gold uppercase tracking-[.3em] text-xs mb-4">
+      Cocina mediterránea
+    </p>
+
+    <h1 class="font-serif text-5xl tracking-wide mb-3">
+      La Tavola
+    </h1>
+
+    <div class="gold-line mx-auto my-5"></div>
+
+    <p class="text-gray-300 text-sm tracking-wider">
+      SABOR · TRADICIÓN · EXPERIENCIA
+    </p>
+
+    <p class="text-gray-400 text-xs mt-6">
+      Una experiencia gastronómica para disfrutar sin prisas.
+    </p>
+  </header>
+
+  <!-- CARTA -->
+  <main class="max-w-3xl mx-auto px-5 py-10">
+
+    <div class="text-center mb-8">
+      <p class="text-gold text-xs uppercase tracking-[.25em] mb-2">
+        Nuestra selección
+      </p>
+      <h2 class="font-serif text-3xl">La Carta</h2>
+      <p class="text-muted text-sm mt-2">
+        Elaborado con ingredientes seleccionados.
+      </p>
+    </div>
+
+    <!-- TABS -->
+    <nav class="flex gap-2 overflow-x-auto pb-4 mb-7 justify-start sm:justify-center"
+         aria-label="Categorías de la carta">
+
+      <button class="tab active border border-gray-300 rounded-full px-5 py-2 text-sm"
+              data-category="entrantes">
+        Entrantes
+      </button>
+
+      <button class="tab border border-gray-300 rounded-full px-5 py-2 text-sm"
+              data-category="principales">
+        Principales
+      </button>
+
+      <button class="tab border border-gray-300 rounded-full px-5 py-2 text-sm"
+              data-category="postres">
+        Postres
+      </button>
+
+      <button class="tab border border-gray-300 rounded-full px-5 py-2 text-sm"
+              data-category="bebidas">
+        Bebidas
+      </button>
+    </nav>
+
+    <!-- PLATOS -->
+    <section id="menu" class="space-y-5" aria-live="polite">
+
+      <!-- Los platos se generan mediante JavaScript -->
+
+    </section>
+
+    <p class="text-center text-xs text-muted mt-10">
+      * Todos los precios incluyen IVA.
+      Consulta con nuestro personal sobre posibles intolerancias.
+    </p>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-forest text-white mt-12 px-6 py-12">
+
+    <div class="max-w-3xl mx-auto text-center">
+
+      <p class="text-gold uppercase tracking-[.25em] text-xs mb-3">
+        Te esperamos
+      </p>
+
+      <h2 class="font-serif text-3xl mb-7">
+        La Tavola
+      </h2>
+
+      <div class="space-y-6 text-sm text-gray-300">
+
+        <div>
+          <p class="text-gold uppercase tracking-widest text-xs mb-2">
+            Dirección
+          </p>
+          <p>Ejemplo de dirección, 25</p>
+          <p>08001 Barcelona, España</p>
+        </div>
+
+        <div>
+          <p class="text-gold uppercase tracking-widest text-xs mb-2">
+            Horario
+          </p>
+          <p>Lunes - Viernes: 13:00 - 16:00</p>
+          <p>y 20:00 - 23:00</p>
+          <p>Sábado - Domingo: 13:00 - 23:30</p>
+        </div>
+
+        <div>
+          <p class="text-gold uppercase tracking-widest text-xs mb-2">
+            Reservas
+          </p>
+          <a href="tel:+34930000000"
+             class="inline-flex items-center gap-2 bg-gold text-forest font-semibold px-7 py-3 rounded-full hover:bg-white transition">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="18" height="18" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+              19.79 19.79 0 0 1-8.63-3.07
+              19.5 19.5 0 0 1-6-6
+              19.79 19.79 0 0 1-3.07-8.67
+              A2 2 0 0 1 4.11 2h3
+              a2 2 0 0 1 2 1.72
+              c.12.96.36 1.9.7 2.8
+              a2 2 0 0 1-.45 2.11L8.09 9.91
+              a16 16 0 0 0 6 6l1.27-1.27
+              a2 2 0 0 1 2.11-.45
+              c.9.34 1.84.58 2.8.7
+              A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Llamar para reservar
+          </a>
+        </div>
+
+      </div>
+
+      <div class="gold-line mx-auto my-8"></div>
+
+      <p class="text-xs text-gray-500">
+        © 2026 La Tavola · Todos los derechos reservados.
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    const dishes = {
+
+      entrantes: [
+        {
+          name: "Burrata italiana",
+          description: "Burrata cremosa con tomate cherry, rúcula, pesto y aceite de oliva virgen extra.",
+          price: "14,50 €",
+          icon: "🥗",
+          allergens: ["Lácteos", "Frutos secos"]
+        },
+        {
+          name: "Croquetas caseras",
+          description: "Selección de seis croquetas artesanales de jamón ibérico.",
+          price: "12,00 €",
+          icon: "🍽️",
+          allergens: ["Gluten", "Lácteos", "Huevo"]
+        },
+        {
+          name: "Pulpo a la brasa",
+          description: "Pulpo gallego sobre parmentier de patata y pimentón de la Vera.",
+          price: "19,50 €",
+          icon: "🐙",
+          allergens: ["Moluscos", "Lácteos"]
+        },
+        {
+          name: "Ensalada mediterránea",
+          description: "Tomate de temporada, aceitunas, queso feta y vinagreta de limón.",
+          price: "13,00 €",
+          icon: "🥬",
+          allergens: ["Lácteos"]
+        }
+      ],
+
+      principales: [
+        {
+          name: "Entrecot de ternera",
+          description: "Entrecot a la parrilla con patatas rústicas y salsa de pimienta.",
+          price: "26,50 €",
+          icon: "🥩",
+          allergens: ["Lácteos"]
+        },
+        {
+          name: "Risotto de setas",
+          description: "Arroz cremoso con setas de temporada, parmesano y trufa.",
+          price: "18,50 €",
+          icon: "🍚",
+          allergens: ["Lácteos"]
+        },
+        {
+          name: "Salmón a la plancha",
+          description: "Lomo de salmón con verduras asadas y salsa cítrica.",
+          price: "21,00 €",
+          icon: "🐟",
+          allergens: ["Pescado"]
+        },
+        {
+          name: "Pasta carbonara",
+          description: "Pasta fresca con guanciale, huevo, pecorino y pimienta negra.",
+          price: "17,50 €",
+          icon: "🍝",
+          allergens: ["Gluten", "Huevo", "Lácteos"]
+        }
+      ],
+
+      postres: [
+        {
+          name: "Tiramisú casero",
+          description: "Receta tradicional italiana con café, mascarpone y cacao.",
+          price: "7,50 €",
+          icon: "🍰",
+          allergens: ["Gluten", "Huevo", "Lácteos"]
+        },
+        {
+          name: "Cheesecake",
+          description: "Tarta cremosa de queso con base de galleta y frutos rojos.",
+          price: "7,00 €",
+          icon: "🍓",
+          allergens: ["Gluten", "Lácteos", "Huevo"]
+        },
+        {
+          name: "Coulant de chocolate",
+          description: "Bizcocho de chocolate con interior fundido y helado de vainilla.",
+          price: "8,00 €",
+          icon: "🍫",
+          allergens: ["Gluten", "Huevo", "Lácteos"]
+        }
+      ],
+
+      bebidas: [
+        {
+          name: "Agua mineral",
+          description: "Agua mineral natural, con o sin gas (500 ml).",
+          price: "2,50 €",
+          icon: "💧",
+          allergens: []
+        },
+        {
+          name: "Refrescos",
+          description: "Coca-Cola, Fanta, Sprite y otras bebidas (330 ml).",
+          price: "3,00 €",
+          icon: "🥤",
+          allergens: []
+        },
+        {
+          name: "Copa de vino",
+          description: "Selección de vinos tintos, blancos y rosados.",
+          price: "5,50 €",
+          icon: "🍷",
+          allergens: ["Sulfitos"]
+        },
+        {
+          name: "Cerveza",
+          description: "Cerveza nacional, rubia o tostada (330 ml).",
+          price: "3,50 €",
+          icon: "🍺",
+          allergens: ["Gluten"]
+        },
+        {
+          name: "Café",
+          description: "Espresso, cortado o café con leche.",
+          price: "2,00 €",
+          icon: "☕",
+          allergens: ["Lácteos (con leche)"]
+        }
+      ]
+
+    };
+
+    const menu = document.getElementById("menu");
+    const tabs = document.querySelectorAll(".tab");
+
+    function renderMenu(category) {
+
+      menu.innerHTML = "";
+
+      dishes[category].forEach(dish => {
+
+        const allergenHTML = dish.allergens.length
+          ? dish.allergens.map(item =>
+              `<span class="allergen">${item}</span>`
+            ).join("")
+          : `<span class="allergen">Sin alérgenos declarados</span>`;
+
+        const article = document.createElement("article");
+        article.className =
+          "dish bg-white rounded-xl p-5 shadow-sm border border-gray-100";
+
+        article.innerHTML = `
+          <div class="flex items-start gap-4">
+
+            <div class="text-3xl bg-cream rounded-xl w-14 h-14
+                        flex items-center justify-center shrink-0">
+              ${dish.icon}
+            </div>
+
+            <div class="flex-1 min-w-0">
+
+              <div class="flex justify-between gap-3 items-start">
+
+                <h3 class="font-serif text-lg leading-tight">
+                  ${dish.name}
+                </h3>
+
+                <span class="text-gold font-semibold text-sm
+                             whitespace-nowrap">
+                  ${dish.price}
+                </span>
+
+              </div>
+
+              <p class="text-muted text-sm mt-2 leading-relaxed">
+                ${dish.description}
+              </p>
+
+              <div class="mt-3">
+                ${allergenHTML}
+              </div>
+
+            </div>
+
+          </div>
+        `;
+
+        menu.appendChild(article);
+
+      });
+
+    }
+
+    tabs.forEach(tab => {
+
+      tab.addEventListener("click", () => {
+
+        tabs.forEach(item => item.classList.remove("active"));
+
+        tab.classList.add("active");
+
+        renderMenu(tab.dataset.category);
+
+      });
+
+    });
+
+    // Categoría inicial
+    renderMenu("entrantes");
+
+  </script>
+
+</body>
+</html>
